@@ -7,10 +7,8 @@
   ],
   "scripts": {
     "dev": "NETWORK=localhost bun run deploy && bun run --filter @stealthdrop/webapp dev",
-    "build": "bun run deploy && bun run --filter @stealthdrop/webapp dev",
-    "build::plume": "bun run --filter plume-sig build",
-    "test": "NODE_NO_WARNINGS=1 NODE_OPTIONS='--experimental-loader ts-node/esm/transpile-only' hardhat test",
-    "deploy": "hardhat compile && NODE_OPTIONS='--experimental-loader ts-node/esm/transpile-only --no-warnings=ExperimentalWarning' hardhat run --network ${NETWORK} scripts/deploy.ts",
+    "test": "bun run --filter @stealthdrop/ethereum test",
+    "deploy": "bun run --filter @stealthdrop/ethereum deploy",
     "gen": "bun run utils/mt/generateAddresses.ts"
   },
   "dependencies": {
@@ -19,6 +17,10 @@
     "@nomicfoundation/hardhat-network-helpers": "1.0.12",
     "@nomicfoundation/hardhat-toolbox-viem": "3.0.0",
     "@nomicfoundation/hardhat-viem": "2.0.6",
+    "@reown/appkit": "^1.6.8",
+    "@reown/appkit-adapter-wagmi": "^1.6.8",
+    "@reown/appkit-wallet-button": "^1.6.8",
+    "@tanstack/react-query": "^5.66.0",
     "@zk-kit/lean-imt": "^2.2.2",
     "dotenv": "^16.0.3",
     "hardhat": "^2.18.1",
@@ -27,7 +29,8 @@
     "react": "^18.2.0",
     "solidity-coverage": "^0.8.1",
     "ts-node": "^10.9.1",
-    "viem": "2.22.21"
+    "viem": "^2.23.2",
+    "wagmi": "^2.14.11"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-chai-matchers": "^2.0.2",
@@ -41,5 +44,8 @@
   },
   "resolutions": {
     "@aztec/bb.js": "0.67.0"
-  }
+  },
+  "trustedDependencies": [
+    "plume-sig"
+  ]
 }
